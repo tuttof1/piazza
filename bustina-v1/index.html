@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee">
+<title>TUTTO F1 · Apri la bustina (prova v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="bustina.css">
+</head>
+<body>
+<header class="testata">
+  <div class="marchio"><span class="m-tutto">TUTTO</span><span class="m-f1">F1</span></div>
+  <div class="t-titolo">Album delle figurine · <em>apri la bustina</em></div>
+  <span class="t-prova">prova v1</span>
+</header>
+
+<main>
+  <div id="scena" class="scena" data-fase="vuota" aria-label="Zona della bustina">
+    <div class="raggi" aria-hidden="true"></div>
+    <div class="alone" aria-hidden="true"></div>
+    <div class="strato-retro"></div>
+    <div class="strato-fig"></div>
+    <div class="strato-fronte"></div>
+    <canvas id="scintille" aria-hidden="true"></canvas>
+    <div id="annuncio" class="annuncio" aria-hidden="true"></div>
+  </div>
+
+  <p id="aiuto" class="aiuto" aria-live="polite">&nbsp;</p>
+
+  <div class="comandi">
+    <button id="altra" class="btn-principale" type="button">Apri un'altra bustina</button>
+    <div class="riga-prove">
+      <label>Apertura
+        <select id="versione">
+          <option value="caso">A caso</option>
+          <option value="strappo">1 · Strappo</option>
+          <option value="busta">2 · Busta a ventaglio</option>
+          <option value="accartoccia">3 · Accartoccia</option>
+          <option value="speciale">4 · Luce d'oro</option>
+        </select>
+      </label>
+      <label class="spunta"><input type="checkbox" id="forzaOro"> con figurina d'oro</label>
+      <button id="suoni" class="btn-piccolo" type="button" aria-pressed="false">Suoni: spenti</button>
+    </div>
+    <p class="nota">Prova di studio: le figurine sono segnaposto disegnati, non ancora quelle vere dell'album.</p>
+  </div>
+</main>
+
+<script src="bustina.js"></script>
+</body>
+</html>

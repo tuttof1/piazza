@@ -1,0 +1,134 @@
+/* TUTTO F1 · Apri la bustina · prova v1 */
+:root{
+  --carta:#f8f6ee; --rosso:#d8141c; --inchiostro:#1b1b1b; --grigio:#6d6a62;
+  --f-cond:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-testo:"Barlow",system-ui,sans-serif;
+  --f-serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--carta);color:var(--inchiostro);font-family:var(--f-testo);-webkit-tap-highlight-color:transparent}
+body{min-height:100svh;display:flex;flex-direction:column}
+
+/* testata compatta con linea rossa sottile */
+.testata{display:flex;align-items:baseline;gap:.7rem;padding:.6rem 1rem .5rem;border-bottom:2px solid var(--rosso)}
+.marchio{font-family:var(--f-cond);font-weight:800;font-style:italic;font-size:1.35rem;letter-spacing:.02em;line-height:1}
+.m-f1{color:var(--rosso);margin-left:.15em}
+.t-titolo{font-family:var(--f-serif);font-size:.95rem;color:var(--grigio);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-prova{font-family:var(--f-cond);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--rosso)}
+
+main{flex:1;display:flex;flex-direction:column;max-width:760px;width:100%;margin:0 auto}
+
+/* la scena: tutto il movimento sta qui dentro */
+.scena{position:relative;height:clamp(430px,calc(100svh - 230px),680px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.strato-retro,.strato-fig,.strato-fronte{position:absolute;inset:0;pointer-events:none}
+.strato-retro{z-index:1}.strato-fig{z-index:2}.strato-fronte{z-index:3}
+#scintille{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.annuncio{position:absolute;left:0;right:0;top:6%;z-index:5;text-align:center;font-family:var(--f-cond);font-weight:800;font-style:italic;font-size:2rem;letter-spacing:.03em;text-transform:uppercase;opacity:0;pointer-events:none;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+.annuncio.oro{color:#a86f00}.annuncio.argento{color:#5d6670}.annuncio.casco{color:var(--rosso)}
+
+/* raggi di luce (apertura speciale) e alone sotto le figurine rare */
+.raggi{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;z-index:0;opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,206,74,.55) 0deg 6deg,rgba(255,206,74,0) 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 48%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 48%);
+  transition:opacity .6s}
+.scena.luce-oro .raggi{opacity:1;animation:gira 14s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.alone{position:absolute;left:50%;top:50%;width:26rem;height:26rem;margin:-13rem 0 0 -13rem;border-radius:50%;z-index:1;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,var(--alone,#ffd34d) 0,transparent 62%);transition:opacity .4s}
+.scena.attesa .alone{opacity:.9;animation:pulsa .7s ease-in-out infinite alternate}
+@keyframes pulsa{from{transform:scale(.85)}to{transform:scale(1.08)}}
+
+/* ---------- la bustina ---------- */
+.pacco{position:absolute;will-change:transform}
+.pezzo{position:absolute;left:0;width:100%;overflow:hidden;will-change:transform}
+.dis{position:absolute;left:0;width:var(--W);height:var(--H);border-radius:6px;overflow:hidden;
+  background:linear-gradient(160deg,#e8222a 0%,#b70f16 45%,#7a070c 100%)}
+.dis::before,.dis::after{content:"";position:absolute;left:0;right:0;height:5.5%;z-index:3;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,rgba(0,0,0,.18) 2px 5px),linear-gradient(#c9c9c9,#8d8d8d)}
+.dis::before{top:0}.dis::after{bottom:0}
+.dis-righe{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.06) 22px 24px)}
+.dis-riflesso{position:absolute;inset:-20%;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 45%,rgba(255,255,255,.05) 52%,transparent 60%);
+  transform:translateX(var(--lx,-30%));animation:riflesso 3.2s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes riflesso{0%{transform:translateX(-45%)}60%,100%{transform:translateX(45%)}}
+.dis-testo{position:absolute;inset:14% 8% 10%;display:flex;flex-direction:column;align-items:center;color:#fff;z-index:1;text-align:center}
+.dis-tutto{font-family:var(--f-cond);font-weight:800;font-style:italic;font-size:calc(var(--W) * .2);line-height:.9;letter-spacing:.02em}
+.dis-f1{font-family:var(--f-cond);font-weight:800;font-style:italic;font-size:calc(var(--W) * .42);line-height:.85;color:#fff;
+  text-shadow:0 0 0 #000,calc(var(--W) * .012) calc(var(--W) * .012) 0 rgba(0,0,0,.35)}
+.dis-linea{width:62%;height:3px;background:#fff;margin:.5em 0;opacity:.9}
+.dis-sotto{font-family:var(--f-cond);font-weight:700;font-size:calc(var(--W) * .068);letter-spacing:.14em;text-transform:uppercase}
+.dis-bollino{margin-top:auto;background:#f8f6ee;color:var(--rosso);font-family:var(--f-cond);font-weight:800;font-size:calc(var(--W) * .075);
+  padding:.15em .6em;border-radius:99px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.dis-tratteggio{position:absolute;left:4%;right:4%;top:calc(var(--S) - 1px);border-top:2px dashed rgba(255,255,255,.75);z-index:4}
+.dis-forbici{position:absolute;right:3%;top:calc(var(--S) - 11px);z-index:4;color:#fff;font-size:15px;line-height:1}
+
+/* retro della bustina (versione busta) */
+.dis.retro{background:linear-gradient(200deg,#c0141b,#7d080d)}
+.retro-cucitura{position:absolute;left:50%;top:5%;bottom:5%;width:12%;margin-left:-6%;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.08),rgba(0,0,0,.18))}
+.retro-testo{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-family:var(--f-cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:calc(var(--W) * .07);opacity:.9}
+.lembo{position:absolute;left:0;top:0;width:100%;height:36%;z-index:5;transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,100% 18%,50% 100%,0 18%);
+  background:linear-gradient(180deg,#d31a21,#9a0b11)}
+.lembo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.25))}
+.interno{position:absolute;left:0;width:100%;background:linear-gradient(#3a0306,#5c070b 40%,#2a0204);border-radius:4px;box-shadow:inset 0 10px 18px rgba(0,0,0,.6)}
+.interno.oro{border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#ffffff 0,#fff3b0 25%,rgba(255,207,63,.85) 50%,rgba(255,207,63,0) 72%);box-shadow:none}
+
+.pieghe{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s}
+.ombra-pacco{filter:drop-shadow(0 10px 14px rgba(60,20,0,.28))}
+
+/* indicazione del dito */
+.dito{position:absolute;z-index:7;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.25);pointer-events:none;opacity:0}
+.dito.scorre{animation:dito-scorre 2.2s ease-in-out infinite}
+@keyframes dito-scorre{0%{opacity:0;transform:translateX(0)}15%{opacity:1}75%{opacity:1;transform:translateX(var(--corsa))}100%{opacity:0;transform:translateX(var(--corsa))}}
+.dito.tocca{animation:dito-tocca 1.4s ease-in-out infinite}
+@keyframes dito-tocca{0%,100%{opacity:.0;transform:scale(1.2)}30%{opacity:1;transform:scale(.85)}60%{opacity:1;transform:scale(1)}}
+
+/* carica (tieni premuto) */
+.anello{position:absolute;z-index:8;width:74px;height:74px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(#ffd34d calc(var(--carica,0) * 1turn),rgba(255,255,255,.35) 0);
+  -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+
+/* ---------- le figurine ---------- */
+.fig{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto;cursor:pointer}
+.fig .inclina{position:relative;width:100%;height:100%;border-radius:calc(var(--CW) * .05);
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;
+  box-shadow:0 6px 16px rgba(40,20,0,.22),0 1px 2px rgba(0,0,0,.2);overflow:hidden}
+.fig.casco .inclina{box-shadow:none;overflow:visible;border-radius:0}
+.fig.casco svg{filter:drop-shadow(0 6px 8px rgba(40,20,0,.3))}
+.fig.manuale .inclina{transition:transform .06s linear}
+.fig svg{display:block;width:100%;height:100%}
+.olo,.luce{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.luce{background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.55),rgba(255,255,255,0) 50%);mix-blend-mode:soft-light}
+.luce.lieve{opacity:.6}
+.olo{background-size:300% 300%;background-position:var(--px,50%) var(--py,50%);mix-blend-mode:color-dodge;opacity:.5}
+.fig.argento .olo{background-image:repeating-linear-gradient(115deg,#ff4fa3 0%,#ffd84f 5%,#5bffb0 10%,#4fd2ff 15%,#b77bff 20%,#ff4fa3 25%)}
+.fig.oro .olo{background-image:repeating-linear-gradient(120deg,#fff4c2 0%,#ffcd3c 6%,#ffffff 9%,#d99a00 14%,#fff0a0 20%,#ffcd3c 26%);mix-blend-mode:overlay;opacity:.85}
+.fig.casco .olo{background-image:repeating-linear-gradient(115deg,#ff4fa3 0%,#ffd84f 5%,#5bffb0 10%,#4fd2ff 15%,#b77bff 20%,#ff4fa3 25%);opacity:.38}
+.fig.casco .olo,.fig.casco .luce{-webkit-mask:var(--maschera) center/100% 100% no-repeat;mask:var(--maschera) center/100% 100% no-repeat;border-radius:0}
+.fig.rara:not(.manuale) .olo{animation:olo-giro 4s ease-in-out infinite alternate}
+@keyframes olo-giro{from{background-position:0% 20%}to{background-position:100% 80%}}
+.fig.oro .scintillio{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 20% 30%,#fff 0 1.5px,transparent 2.5px),radial-gradient(circle at 70% 18%,#fff 0 1.2px,transparent 2.2px),radial-gradient(circle at 80% 65%,#fff 0 1.6px,transparent 2.6px),radial-gradient(circle at 35% 78%,#fff 0 1.2px,transparent 2.2px);
+  animation:brilla 1.6s ease-in-out infinite alternate}
+@keyframes brilla{from{opacity:.15}to{opacity:1}}
+
+/* ---------- testo d'aiuto e comandi ---------- */
+.aiuto{margin:.2rem 1rem .4rem;min-height:2.6em;text-align:center;font-family:var(--f-serif);font-size:1.02rem;color:#3c3a34}
+.comandi{padding:0 1rem 1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.btn-principale{font-family:var(--f-cond);font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--inchiostro);color:#fff;border:0;border-radius:99px;padding:.65em 1.6em;cursor:pointer;opacity:.35;transition:opacity .3s, transform .15s}
+.btn-principale.pronto{opacity:1;box-shadow:0 0 0 3px var(--carta),0 0 0 5px var(--rosso)}
+.btn-principale:active{transform:scale(.97)}
+.riga-prove{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem .9rem;font-size:.85rem;color:var(--grigio)}
+.riga-prove select{font:inherit;padding:.2em .3em;border:1px solid #cfc9b8;border-radius:6px;background:#fff}
+.spunta{display:flex;align-items:center;gap:.3em}
+.btn-piccolo{font:inherit;background:#fff;border:1px solid #cfc9b8;border-radius:99px;padding:.2em .8em;cursor:pointer;color:var(--inchiostro)}
+.btn-piccolo[aria-pressed="true"]{border-color:var(--rosso);color:var(--rosso)}
+.nota{margin:0;font-size:.75rem;color:#8b877c;text-align:center}
+
+@media (min-width:900px){
+  .scena{height:min(640px,calc(100vh - 230px))}
+  .annuncio{font-size:2.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .dis-riflesso,.fig.rara .olo,.scena.luce-oro .raggi{animation:none!important}
+}
