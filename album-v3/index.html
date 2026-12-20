@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Album di figurine F1 — v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Righteous&family=Russo+One&family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Titillium+Web:wght@400;600;700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="album_v2.css">
+</head>
+<body>
+<header class="testata">
+  <button class="marchio" data-vai="copertina" aria-label="Copertina"><b>TUTTO <span>F1</span></b><small>Album di figurine</small></button>
+  <div class="contatore" id="contatore" aria-live="polite"></div>
+</header>
+
+<main id="schermo">
+  <!-- COPERTINA -->
+  <section id="v-copertina" class="vista">
+    <div class="copertina">
+      <div class="cop-banda"></div>
+      <p class="cop-sopra">Album ufficiale dell'archivio</p>
+      <h1 class="cop-titolo">TUTTO<br><span>F1</span></h1>
+      <p class="cop-sotto">Figurine 1950 – 2026</p>
+      <div class="cop-auto">
+        <img src="img/auto_37010.webp" alt="" class="ca1">
+        <img src="img/auto_30485.webp" alt="" class="ca2">
+        <img src="img/auto_30156.webp" alt="" class="ca3">
+      </div>
+      <div class="cop-caschi">
+        <img src="img/casco_fangio.webp" alt=""><img src="img/casco_senna.webp" alt=""><img src="img/casco_schumacher.webp" alt="">
+      </div>
+      <p class="cop-numeri" id="cop-numeri"></p>
+      <div class="cop-azioni">
+        <button class="btn btn-rosso" data-vai="album">Apri l'album</button>
+        <button class="btn" data-vai="pacchetti" id="cop-pacchetti">Apri un pacchetto</button>
+      </div>
+      <p class="cop-prova">Versione 2 · 82 pagine · 383 figurine</p>
+    </div>
+  </section>
+
+  <!-- SOMMARIO -->
+  <section id="v-sommario" class="vista" hidden>
+    <div class="carta-pagina sommario">
+      <h2 class="titolo-pag">Sommario</h2>
+      <p class="intro">L'album intero: 82 pagine e 383 figurine. In questo prototipo si aprono le pagine in rosso.</p>
+      <div id="sommario-elenco"></div>
+      <div class="sommario-fondo">
+        <button class="btn btn-piccolo" id="ricomincia">Ricomincia da capo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section id="v-album" class="vista" hidden>
+    <div class="modo-banda" id="modo-banda" hidden>
+      <div class="modo-testo" id="modo-testo"></div>
+      <button class="btn btn-piccolo" id="modo-annulla">Rimetti in mano</button>
+    </div>
+    <div class="libro-nav">
+      <button class="freccia" id="pag-prec" aria-label="Pagina precedente">‹</button>
+      <div class="libro-dove" id="libro-dove"></div>
+      <button class="freccia" id="pag-succ" aria-label="Pagina successiva">›</button>
+    </div>
+    <div class="libro" id="libro"></div>
+  </section>
+</main>
+
+<!-- MANO: figurine da attaccare -->
+<div class="mano" id="mano" hidden>
+  <div class="mano-titolo"><b>Da attaccare</b> <span id="mano-n"></span><small>Tocca una figurina</small></div>
+  <div class="mano-scorri" id="mano-scorri"></div>
+</div>
+
+<!-- BARRA IN BASSO -->
+<nav class="barra" aria-label="Menu dell'album">
+  <button data-vai="album" class="b-album"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg><span>Album</span></button>
+  <button data-vai="sommario" class="b-sommario"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span>Sommario</span></button>
+  <button data-vai="pacchetti" class="b-pacchetti"><svg viewBox="0 0 24 24"><path d="M6 3h12l-1 3H7zM7 6h10v15H7z"/></svg><span>Pacchetti</span><i class="badge" id="badge-pacchetti"></i></button>
+  <button data-vai="doppioni" class="b-doppioni"><svg viewBox="0 0 24 24"><path d="M8 4h10v13H8zM5 7v13h10"/></svg><span>Doppioni</span><i class="badge" id="badge-doppioni"></i></button>
+</nav>
+
+<!-- PACCHETTO -->
+<div class="velo" id="o-pacchetto" hidden>
+  <div class="pannello pannello-pacchetto">
+    <button class="chiudi" data-chiudi aria-label="Chiudi">×</button>
+    <div id="pac-corpo"></div>
+  </div>
+</div>
+
+<!-- FIGURINA IN MANO (scelta: vai al posto o sfoglia) -->
+<div class="velo" id="o-figurina" hidden>
+  <div class="pannello">
+    <button class="chiudi" data-chiudi aria-label="Chiudi">×</button>
+    <div id="fig-corpo"></div>
+  </div>
+</div>
+
+<!-- DOPPIONI E GIOCHI -->
+<div class="velo" id="o-doppioni" hidden>
+  <div class="pannello">
+    <button class="chiudi" data-chiudi aria-label="Chiudi">×</button>
+    <div id="dop-corpo"></div>
+  </div>
+</div>
+
+<div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+
+<script src="dati_album_v2.js"></script>
+<script src="album_v2.js"></script>
+</body>
+</html>
