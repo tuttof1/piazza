@@ -271,6 +271,7 @@ const LOTTI = [
   { id: 'brawn', nome: 'Galleria Brawn GP', w: 20, spicchio: 'C', prof: 14, arretra: 18, sc: 1.15 },
   { id: 'benetton', nome: 'Museo Benetton', w: 30, spicchio: 'C', prof: 20, arretra: 22, sc: 1.2 },
   { id: 'pionieri', nome: 'Sala d\'onore dei pionieri', sotto: 'Vanwall · Cooper · BRM · Matra', w: 30, spicchio: 'P', prof: 20, arretra: 22, sc: 1.2 },
+  { id: 'alfaromeo', nome: 'Museo Alfa Romeo', sotto: '1950-1951 · 1979-1985 · 2019-2023', w: 33, spicchio: 'P', prof: 21, arretra: 22, sc: 1.1 },   // v16: museo a parte (facciata della chat dei musei)
   { id: 'caschi', nome: 'Museo dei caschi', w: 24, spicchio: 'A', prof: 24, arretra: 20, sc: 1.0 },
   { id: 'ruota', nome: 'La ruota panoramica', w: 54, spicchio: 'A', prof: 14, arretra: 14, sc: 1.0 },
   { id: 'muro', nome: 'Il muro delle squadre', w: 30, spicchio: 'A', prof: 4, arretra: 10, sc: 1.0 },
@@ -1524,6 +1525,10 @@ const VIALETTO = {
     for (let k = 2; k < L - 1; k += 2.2) { const c = cols[Math.floor(k / 2.2) % 3]; const m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.9 }); m.userData.eiGiorno = 0.9; VIVI.insegne.push(m); for (const s of [-1, 1]) mesh(new THREE.CircleGeometry(0.18, 10).rotateX(-Math.PI / 2), m, g, s * 5.5, 0.045, k, 0, false); }
     for (const s of [-1, 1]) aiuola(g, s * 11, L / 2, 3, L - 3, 'mista');
   },
+  alfaromeo(g, l, L) {   // v16: vialetto lastricato con siepi basse e due fioriere rosse (il lastricato della facciata arriva a 3,4 m)
+    rett(10, L - 3.2, 0.03, MAT.cubetti, 3, g, 0, 3.2 + (L - 3.2) / 2); registraVialetto(g, l, 10);
+    for (const s of [-1, 1]) { siepeBassa(g, s * 6.2, 3.4 + (L - 3.4) / 2, 0.7, L - 4.4, 0.55); aiuola(g, s * 9, 3.4 + (L - 3.4) / 2, 2.4, L - 5, 'rossi'); }
+  },
   renault(g, l, L) {   // viale alla parigina (alberelli bassi a palla, panchine, lampioni)
     rett(12, L, 0.03, FOTO.mattRenault ? M({ map: ripeti(T.mattRenault, 1, 1), roughness: 0.8 }) : MAT.cubetti, 3, g, 0, L / 2); registraVialetto(g, l, 12);
     for (let k = 3; k < L - 1; k += 5) for (const s of [-1, 1]) { box(1.3, 0.5, 1.3, MAT.ghisa, g, s * 5, 0.25, k); const [ax, az] = aMondo(g, s * 5, k); ALBERI_FISSI.push([ax, az, 'tiglio', 0.66]); }   // v4: alberi veri, potati
@@ -1580,6 +1585,7 @@ function segnale(g, l, L) {
     case 'tyrrell': { const tr = M({ color: 0x8a6440, roughness: 0.9 }), X = -6.4; for (const s of [-1, 1]) cil(0.22, 0.25, 3.0, tr, g, X + s * 1.6, 1.5, z, 10); const t = cil(0.2, 0.2, 4.2, tr, g, X, 2.95, z, 10); t.rotation.z = Math.PI / 2; box(3.0, 0.7, 0.14, M({ color: 0x24427e, roughness: 0.6 }), g, X, 2.2, z + 0.25); targa('TYRRELL', 2.8, 0.55, X, 2.2, z + 0.33, '#24427e', '#ffffff', 'italic 800 #px "Barlow"'); break; }   // di lato: la scritta sulla facciata resta libera
     case 'brawn': { box(2.2, 2.2, 2.2, MAT.biancoLiscio, g, -4.2, 1.1, z); box(2.22, 0.4, 2.22, M({ color: 0xdcff1e, emissive: 0xc8f000, emissiveIntensity: 0.2 }), g, -4.2, 1.5, z, 0, false); targa('BRAWN GP', 2.0, 0.5, -4.2, 0.6, z + 1.12, '#ffffff', '#141414', 'italic 900 #px "Barlow"'); break; }
     case 'benetton': { [0x149a48, 0x1f4fb5, 0xf5c516, 0xdf2a26].forEach((c, i) => box(0.8, 1.2 + i * 0.35, 0.8, M({ color: c, roughness: 0.55 }), g, -4.6 + i * 0.95 - 1, (1.2 + i * 0.35) / 2, z)); targa('BENETTON', 3.4, 0.6, -2.6, 0.5, z + 0.47, '#ffffff', '#151515', '700 #px "Barlow"'); break; }
+    case 'alfaromeo': { break; }
     case 'pionieri': { for (const s of [-1, 1]) { box(1.0, 2.6, 1.0, pietra, g, s * 3.6, 1.3, z); mesh(new THREE.SphereGeometry(0.4, 10, 8), pietra, g, s * 3.6, 2.95, z); } for (const s of [-1, 1]) { const a = new THREE.Group(); a.position.set(s * 3.1, 0, z); a.rotation.y = s * 1.3; g.add(a); for (let i = 0; i < 8; i++) box(0.04, 2.0, 0.04, MAT.ghisa, a, -s * (0.2 + i * 0.32), 1.1, 0, 0, false); box(2.7, 0.06, 0.06, MAT.ghisa, a, -s * 1.35, 2.0, 0, 0, false); box(2.7, 0.06, 0.06, MAT.ghisa, a, -s * 1.35, 0.3, 0, 0, false); } targa('SALA D\'ONORE DEI PIONIERI', 4.4, 0.5, 0, 3.2, z, '#3b2a1c', '#e8dcc0', '600 #px "Source Serif 4"'); break; }
     case 'vincitori': { [0xf5c516, 0xdf2a26, 0x1f4fb5, 0x149a48].forEach((c, i) => box(0.9, 1.4, 0.9, M({ color: c, roughness: 0.4 }), g, -8.5, 0.7 + i * 1.4, z)); targa('VINCITORI SENZA TITOLO', 3.6, 0.7, -8.5, 6.2, z, '#1b1b1b', '#ffffff'); g.children[g.children.length - 1].rotation.y = 0; break; }
   }
@@ -2605,7 +2611,7 @@ function costruisciEdifici() {
     if (TZ) g.position.y = TZ.h;
     const L = l.davanti + 0.5 - SC / g.scale.x;          // vialetto del museo (personalizzato) fino al marciapiede della pista
     MUSEO_CORRENTE = l.id; MUSEI[l.id](g, l); MUSEO_CORRENTE = null;
-    VIALETTO[l.id](g, l, L); segnale(g, l, L); if (l.id !== 'mclaren' && l.id !== 'muro' && l.id !== 'ruota') luciFacciata(g, l);
+    VIALETTO[l.id](g, l, L); segnale(g, l, L); if (l.id !== 'mclaren' && l.id !== 'muro' && l.id !== 'ruota' && l.id !== 'alfaromeo') luciFacciata(g, l);
     if (l.id === 'mclaren') { const o = l.ostacolo, [x, z] = aMondo(g, 0, o.cz), k = g.scale.x; PIANORI.push({ x, z, rot: g.rotation.y, a: o.hw * k + 3, b: o.hd * k + 3, h: COLLE_MCLAREN }); }
     if (TZ) terrazzaV10(g, l, TZ, L, SC);
     const o = l.ostacolo; if (o) ostBox(g, 0, o.cz, o.hw, o.hd); else ostBox(g, 0, -l.prof / 2, l.w / 2 + 0.2, l.prof / 2);
@@ -3035,7 +3041,6 @@ function disegnaMappa() {
   }
   for (const e of INTERNI) { rettangolo(e.g, e.w, e.prof, 0, '#3a3833'); const porta = PORTE.find(p => p.nome === e.nome); const [tx, ty] = T2(e.x - e.n.x * (e.prof / 2), e.z - e.n.y * (e.prof / 2)); etichettaMappa(g, e.nome.replace('Museo dei ', '').replace('Museo delle ', '').replace('Negozio dei ', '').replace(' della F1', ''), tx, ty, '#fff', true); mappa.punti.push({ porta, x: T2(e.x, e.z) }); }
   { const p = PORTE.find(p => p.id === 'edicola'); const [x, y] = T2(-12.5, 9.5); g.beginPath(); g.arc(x, y, 3 * s, 0, 7); g.fillStyle = '#1e4a34'; g.fill(); etichettaMappa(g, 'Edicola', x, y + 12); mappa.punti.push({ porta: p, x: [x, y] }); }
-  { const p = PORTE.find(p => p.id === 'uscita'); if (p) { const [x, y] = T2(p.x, p.z); g.beginPath(); g.arc(x, y, 3.5 * s, 0, 7); g.fillStyle = '#b3171c'; g.fill(); etichettaMappa(g, 'Uscita', x, y - 12); mappa.punti.push({ porta: p, x: [x, y] }); } }
   { const [x, y] = T2(0, 118); etichettaMappa(g, 'Ingresso', x + (ruota ? 0 : 0), y + (ruota ? 0 : 12)); mappa.punti.push({ porta: { x: 0, z: 118, rot: 0, ingresso: true }, x: [x, y] }); }
   // io
   const [ix, iy] = T2(pos.x, pos.z), dirx = -Math.sin(yaw), dirz = -Math.cos(yaw), [fx, fy] = T2(pos.x + dirx * 10, pos.z + dirz * 10);
@@ -3215,7 +3220,7 @@ async function avvia() {
     if (AUTO_Q && !PROVA) avviaMisura();
     $('joy').hidden = false; $('btnCorri').hidden = false;
     $('carica').classList.add('via');
-    setTimeout(() => sugg(mobile ? 'Pollice sul cerchio per muoverti · trascina per guardare · mappa, qualità e «Esci» in alto' : 'W A S D o frecce per muoverti · trascina per guardare · M per la mappa', 7000), 900);
+    setTimeout(() => sugg(mobile ? 'Pollice sul cerchio per muoverti · trascina per guardare · mappa e qualità in alto' : 'W A S D o frecce per muoverti · trascina per guardare · M per la mappa', 7000), 900);
     setInterval(aggiornaLuce, 5 * 60 * 1000);
     window.__pronto = true;
     sporco = true;
@@ -3429,7 +3434,7 @@ async function scaldaPersone() {
 // ------------------------------------------------------------------ v4: PERSONE IN TUTTA LA PIAZZA (Rocketbox, MIT)
 // Davanti a ogni museo qualcuno guarda le vetrine e qualcuno va e viene sul vialetto; gente in piazzetta, sui viali, sul ponte, alla ruota, sulle panchine.
 // Si vedono e si muovono solo quelle vicine (sul telefono restano 5-15 alla volta).
-const MAGLIE = { mercedes: 0x9aa3ab, mclaren: 0xff8000, williams: 0x1f3f9c, lotus: 0x0f5a2c, redbull: 0x1b2a52, renault: 0xf6c90e, brabham: 0x1b2f73, tyrrell: 0x24427e, brawn: 0xdcff1e, benetton: 0x149a48, pionieri: 0x0f5a3a, vincitori: 0xdf2a26, caschi: 0xf7d117, ruota: 0xffffff, muro: 0xf28c1a };
+const MAGLIE = { alfaromeo: 0xb5121b, mercedes: 0x9aa3ab, mclaren: 0xff8000, williams: 0x1f3f9c, lotus: 0x0f5a2c, redbull: 0x1b2a52, renault: 0xf6c90e, brabham: 0x1b2f73, tyrrell: 0x24427e, brawn: 0xdcff1e, benetton: 0x149a48, pionieri: 0x0f5a3a, vincitori: 0xdf2a26, caschi: 0xf7d117, ruota: 0xffffff, muro: 0xf28c1a };
 const CHI = ['tifoso_felpa', 'tifosa_top', 'donna_giacca', 'bambino', 'uomo_camicia', 'bambina'];
 function scenarioPiazza() {
   const S = []; let n = 0; const chi = () => CHI[(n++) % CHI.length];
@@ -3497,7 +3502,7 @@ function costruisciTreno() {
     quadro(g, 1.6, 0.42, -0.95, 2.35, 0, (gg, W, H) => { gg.fillStyle = '#b3171c'; gg.fillRect(0, 0, W, H); gg.fillStyle = '#f1e8d2'; gg.textAlign = 'center'; gg.textBaseline = 'middle'; adatta(gg, 'FERMATA · ' + nome.toUpperCase(), '700 #px "Barlow Condensed"', W * 0.92, H * 0.62); gg.fillText('FERMATA · ' + nome.toUpperCase(), W / 2, H / 2); }, { px: 128, ry: Math.PI / 2 });
     VITA.fermate.push({ s, nome, x: p.x, z: p.z });
   };
-  const nomi = { arco: 'Ingresso', ferrari: 'Ferrari', mercedes: 'Mercedes', mclaren: 'McLaren', williams: 'Williams', lotus: 'Lotus', redbull: 'Red Bull', renault: 'Renault', brabham: 'Brabham', tyrrell: 'Tyrrell', brawn: 'Brawn GP', benetton: 'Benetton', pionieri: 'Pionieri', caschi: 'Museo dei caschi', ruota: 'Ruota panoramica', vincitori: 'Vincitori' };
+  const nomi = { arco: 'Ingresso', ferrari: 'Ferrari', mercedes: 'Mercedes', mclaren: 'McLaren', williams: 'Williams', lotus: 'Lotus', redbull: 'Red Bull', renault: 'Renault', brabham: 'Brabham', tyrrell: 'Tyrrell', brawn: 'Brawn GP', benetton: 'Benetton', pionieri: 'Pionieri', alfaromeo: 'Alfa Romeo', caschi: 'Museo dei caschi', ruota: 'Ruota panoramica', vincitori: 'Vincitori' };
   for (const l of LOTTI) { if (!nomi[l.id]) continue; const s = sDaPunto(l.x, l.z) + (l.id === 'arco' ? 14 : (l.wM || l.w) / 2 + 6); if (PONTE_ANELLO.pts.some(q => Math.hypot(q[0] - puntoAnello(s, 0).x, q[1] - puntoAnello(s, 0).z) < 12)) continue; fermata(s, nomi[l.id]); }
   VITA.fermate.sort((a, b) => a.s - b.s);
 }
@@ -3624,51 +3629,6 @@ function costruisciCartelli() {
   cartello(r, 5, -Math.PI / 2, [['SALA GIOCHI', 1], ['BAR', -1]]);
   cartello(-r, -5, Math.PI / 2, [['LAGO', -1], ['McLAREN', -1]]);
   cartello(-6, P.ring.B + P.ring.W / 2 + 1 + MARC + 3, 0, [['PIAZZA', -1], ['TRENINO', 1]]);
-}
-
-// v16 · USCITA «TORNA AL SITO»: una pensilina-gazebo sul viale d'ingresso, a sinistra di chi arriva, nello stile delle fermate del trenino.
-// Vicino compare «Esci ›»: due passi sotto la tettoia, lo schermo sfuma e si torna all'archivio. Lo stesso si fa dal tasto «Esci» in alto.
-const USCITA_URL = 'https://tuttof1.github.io/archivio/';   // senza chiave: se il telefono ricorda la password si entra da soli, altrimenti la chiede
-const USCITA_POS = { x: -9.4, z: 141, rot: Math.PI / 2 };    // la facciata guarda il viale (verso +x)
-function costruisciUscita() {
-  const { x, z, rot } = USCITA_POS, g = edificio(x, z, rot); g.position.y = Math.max(0, altTerreno(x, z));
-  const rosso = M({ color: 0xb3171c, roughness: 0.4, metalness: 0.2 }), crema = M({ color: 0xf1e8d2, roughness: 0.6 });
-  const legno = M({ color: 0x5b3b22, roughness: 0.7 }), pietra = M({ color: 0xd9d4c6, roughness: 0.85 });
-  // piattaforma bassa e quattro colonnine in ghisa
-  box(5.0, 0.18, 3.9, pietra, g, 0, 0.09, 0); box(5.2, 0.06, 4.1, crema, g, 0, 0.03, 0, 0, false);
-  for (const sx of [-2.1, 2.1]) for (const sz of [-1.5, 1.5]) { cil(0.08, 0.09, 3.1, MAT.ghisa, g, sx, 1.73, sz, 10); box(0.3, 0.12, 0.3, MAT.ghisa, g, sx, 0.24, sz); }
-  // tettoia a due falde rossa con bordo crema e colmo
-  for (const lato of [-1, 1]) { const f = box(5.4, 0.12, 2.5, rosso, g, 0, 3.55, lato * 1.0); f.rotation.x = lato * 0.26; box(5.5, 0.16, 0.12, crema, g, 0, 3.2, lato * 2.2, 0, false); }
-  box(5.5, 0.14, 0.2, crema, g, 0, 3.88, 0, 0, false);
-  // fondo e lati in vetro, panca in legno
-  box(4.0, 2.0, 0.06, MAT.vetro, g, 0, 1.3, -1.58, 0, false);
-  for (const sx of [-1.95, 1.95]) box(0.06, 2.0, 3.0, MAT.vetro, g, sx, 1.3, 0, 0, false);
-  box(4.0, 0.08, 0.5, legno, g, 0, 0.55, -1.25); for (const sx of [-1.6, 1.6]) box(0.08, 0.5, 0.4, MAT.ghisa, g, sx, 0.3, -1.25, 0, false);
-  box(4.0, 0.5, 0.06, legno, g, 0, 0.9, -1.5, 0, false);
-  // insegna grande sul davanti (e sul retro): «USCITA» con la freccia verso la porta, «Torna al sito» sotto
-  const disegna = (gg, W, H) => {
-    gg.fillStyle = '#b3171c'; gg.fillRect(0, 0, W, H); gg.fillStyle = '#f1e8d2'; gg.fillRect(0, H * 0.06, W, H * 0.03); gg.fillRect(0, H * 0.91, W, H * 0.03);
-    gg.textBaseline = 'middle'; gg.textAlign = 'center'; gg.fillStyle = '#f1e8d2';
-    const t1 = 'USCITA', t2 = 'TORNA AL SITO';
-    adatta(gg, t1, '700 #px "Barlow Condensed"', W * 0.5, H * 0.5); gg.fillText(t1, W * 0.56, H * 0.38);
-    adatta(gg, t2, '600 #px "Barlow Condensed"', W * 0.6, H * 0.24); gg.fillText(t2, W * 0.56, H * 0.74);
-    // simbolo: porta aperta con freccia
-    const cx = W * 0.14, cy = H * 0.5, u = H * 0.34;
-    gg.strokeStyle = '#f1e8d2'; gg.lineWidth = H * 0.06; gg.lineCap = 'round'; gg.lineJoin = 'round';
-    gg.beginPath(); gg.moveTo(cx - u * 0.1, cy - u); gg.lineTo(cx - u * 0.9, cy - u); gg.lineTo(cx - u * 0.9, cy + u); gg.lineTo(cx - u * 0.1, cy + u); gg.stroke();
-    gg.beginPath(); gg.moveTo(cx - u * 0.45, cy); gg.lineTo(cx + u * 0.9, cy); gg.moveTo(cx + u * 0.35, cy - u * 0.5); gg.lineTo(cx + u * 0.9, cy); gg.lineTo(cx + u * 0.35, cy + u * 0.5); gg.stroke();
-  };
-  for (const [zz, ry] of [[1.62, 0], [-1.62, Math.PI]]) {
-    box(4.9, 1.25, 0.1, rosso, g, 0, 4.45, zz * 0.97, 0, false);
-    const q = quadro(g, 4.7, 1.12, 0, 4.45, zz * 1.0 + (zz > 0 ? 0.06 : -0.06), disegna, { px: 256, ry });
-    q.material.emissiveMap = q.material.map; q.material.emissive = new THREE.Color(0xffffff); q.material.emissiveIntensity = 0.12; q.material.userData.eiGiorno = 0.12; q.material.userData.eiNotte = 0.9; VIVI.insegne.push(q.material);
-  }
-  for (const sx of [-1.9, 1.9]) box(0.1, 0.9, 0.1, MAT.ghisa, g, sx, 3.95, 1.62, 0, false);
-  // fanale sotto la tettoia e pozza di luce per la sera
-  mesh(new THREE.SphereGeometry(0.17, 10, 8), MAT.lanterna, g, 0, 3.2, 0.2, 0, false).castShadow = false;
-  pozza(g, 4.2, 3.2, 0, 0.22, 0.3, 0xffe2b8, 0.8);
-  ostBox(g, 0, -1.3, 2.3, 0.45); for (const sx of [-2.0, 2.0]) ostBox(g, sx, 0, 0.15, 1.5);
-  PORTE.push({ nome: 'Uscita', sotto: 'Torna al sito Tutto F1', x: x, z: z, y: 2.7, id: 'uscita', rot });
 }
 
 // --- CONFINI DEL PARCO: muretto in pietra con siepe e filari di cipressi e pioppi
@@ -3798,11 +3758,9 @@ function aggiornaSuoni() {
 // --- MENU «ALTRO»: spettacolo, suoni, trenino
 function menuAltro() {
   finestra(`<h2>Altro</h2><div class="scelta">
-    <button id="mEsci">Esci · Torna al sito</button>
-    <button id="mFuochi" class="sec">Fuochi d'artificio: guarda lo spettacolo</button>
+    <button id="mFuochi">Fuochi d'artificio: guarda lo spettacolo</button>
     <button id="mSuoni" class="sec">${AUDIO.on ? 'Suoni: spegni' : 'Suoni: accendi'}</button>
     <button id="mTreno" class="sec">Il trenino: come si prende</button></div>`);
-  $('mEsci').onclick = () => esciAlSito(null);
   $('mFuochi').onclick = () => { nascondiF(); if (notte < 0.6) { impostaOraFuochi(); } avviaFuochi(150); vaiAiFuochi(); };
   $('mSuoni').onclick = () => { S12.spentiApposta = AUDIO.on; accendiSuoni(!AUDIO.on); nascondiF(); sugg(AUDIO.on ? 'Suoni accesi' : 'Suoni spenti', 2000); };
   $('mTreno').onclick = () => { finestra('<h2>Il trenino Tutto F1</h2><p>Gira sulla pista intorno alla piazza. Avvicinati a una pensilina rossa con la scritta «Fermata»: compare il tasto «Sali sul trenino», scegli dove andare e il trenino arriva in pochi secondi.</p>'); };
@@ -3812,7 +3770,7 @@ function vaiAiFuochi() { const [cx, cz] = FUOCHI.centro, mc = LOTTI.find(l => l.
 
 // --- costruzione e aggiornamento
 function costruisciVita() {
-  costruisciTreno(); costruisciParata(); costruisciBandiere(); costruisciBar(); costruisciMonumenti(); costruisciCartelli(); costruisciUscita(); costruisciConfini(); costruisciCieloVivo(); costruisciFuochi();
+  costruisciTreno(); costruisciParata(); costruisciBandiere(); costruisciBar(); costruisciMonumenti(); costruisciCartelli(); costruisciConfini(); costruisciCieloVivo(); costruisciFuochi();
   $("btnTreno").onclick = menuTreno; $("btnAltro").onclick = menuAltro; muoviCielo(0); muoviTreno(0); muoviParata(0);
 }
 let tFerm = 0;
@@ -4544,10 +4502,11 @@ function costruisciBossi() {
 const MUSEI_LINK = {
   ferrari: 'ferrari-v3', mercedes: 'mercedes-v4', mclaren: 'mclaren-v3', williams: 'williams-v5', lotus: 'lotus-v2',
   redbull: 'redbull-v4', renault: 'renault-v2', brabham: 'brabham-v2', tyrrell: 'tyrrell-v2', brawn: 'brawn-v2',
-  benetton: 'benetton-v8', pionieri: 'pionieri-v2', caschi: 'caschi-v2', vincitori: 'vincitrici-v3', muro: 'maivincitrici-v2',
+  benetton: 'benetton-v8', pionieri: 'pionieri-v3', caschi: 'caschi-v7', vincitori: 'vincitrici-v4', alfaromeo: 'alfaromeo-v1', muro: 'maivincitrici-v2',
   cinema: 'cinema-v1', giochi: 'giochi-v1', poster: 'poster-v1',
+  edicola: '../album-v2/',   // v16: all'edicola si apre l'album delle figurine
 };
-function aggiornaEntra(p) { const b = $('eEntra'); b.hidden = !(p && (MUSEI_LINK[p.id] || p.id === 'uscita')); if (p && p.id === 'uscita') b.textContent = 'Esci ›'; else b.textContent = 'Entra ›'; }
+function aggiornaEntra(p) { const b = $('eEntra'); b.hidden = !(p && MUSEI_LINK[p.id]); }
 function dingAscensore() {
   if (!AUDIO.on || !AUDIO.ctx) return; const C = AUDIO.ctx, t0 = C.currentTime + 0.9;
   for (const [dt, f] of [[0, 784], [0.32, 659]]) { const o = C.createOscillator(), g = C.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t0 + dt); g.gain.linearRampToValueAtTime(0.18, t0 + dt + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 1.4); o.connect(g).connect(AUDIO.out); o.start(t0 + dt); o.stop(t0 + dt + 1.5); }
@@ -4558,37 +4517,60 @@ function entraMuseo(p) {
   const x0 = pos.x, z0 = pos.z, dx = p.x - x0, dz = p.z - z0, L = Math.hypot(dx, dz) || 1;
   const xa = p.x + dx / L * 3, za = p.z + dz / L * 3;   // due passi oltre la soglia, dentro l'atrio
   yawT = yaw = Math.atan2(-dx, -dz); pitchT = 0;
-  $('pTesto').textContent = p.nome + ' · ascensore in arrivo…'; $('passaggio').classList.add('vis'); dingAscensore();
+  $('pTesto').textContent = p.id === 'edicola' ? 'Edicola · si apre l\'album delle figurine…' : p.nome + ' · ascensore in arrivo…'; $('passaggio').classList.add('vis'); dingAscensore();
   const t0 = performance.now();
   (function passo() {
     const u = Math.min(1, (performance.now() - t0) / 1500), e = u * u * (3 - 2 * u);
     pos.x = x0 + (xa - x0) * e; pos.z = z0 + (za - z0) * e; sporco = true;
-    if (u < 1) requestAnimationFrame(passo); else setTimeout(() => { location.href = '../../musei/' + dove + '/'; }, 700);
+    if (u < 1) requestAnimationFrame(passo); else setTimeout(() => { location.href = dove.startsWith('../') ? dove : '../../musei/' + dove + '/'; }, 700);
   })();
 }
-$('eEntra').onclick = (ev) => { ev.stopPropagation(); if (portaVicina && portaVicina.id === 'uscita') esciAlSito(portaVicina); else entraMuseo(portaVicina); };
+$('eEntra').onclick = (ev) => { ev.stopPropagation(); entraMuseo(portaVicina); };
 $('eEntra').addEventListener('pointerdown', ev => ev.stopPropagation());
-addEventListener('keydown', ev => { if (ev.key === 'Enter' && portaVicina && portaVicina.id === 'uscita') esciAlSito(portaVicina); else if ((ev.key === 'Enter' || ev.key === 'e' && false) && portaVicina && MUSEI_LINK[portaVicina.id]) entraMuseo(portaVicina); });
+addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === 'e' && false) && portaVicina && MUSEI_LINK[portaVicina.id]) entraMuseo(portaVicina); });
 // tornando indietro dal museo col tasto «indietro» del telefono la pagina può essere ripresa dalla cache: rimettila a posto
-addEventListener('pageshow', ev => { if (ev.persisted) { $('passaggio').classList.remove('vis'); if (stato === 'entra') stato = 'libero'; if (USCITA_STATO.origine) { pos.copy(USCITA_STATO.origine); USCITA_STATO.origine = null; sporco = true; } } });
+addEventListener('pageshow', ev => { if (ev.persisted) { $('passaggio').classList.remove('vis'); if (stato === 'entra') stato = 'libero'; } });
 
-// v16 · TORNARE AL SITO: dal tasto «Esci» in alto, dal menu «Altro» o dalla pensilina «Uscita» sul viale. Si sfuma a nero e si apre l'archivio
-// nella stessa scheda (il tasto «indietro» del telefono riporta nella piazza). Indirizzo senza chiave: la password la chiede il sito, se non è già ricordata.
-const USCITA_STATO = { origine: null };
-function esciAlSito(p) {
-  if (stato !== 'libero' && stato !== 'treno') return;
-  const dalTreno = stato === 'treno'; stato = 'entra'; mostraEtichetta(null); joy.x = joy.y = 0; if ($('finestra').classList.contains('vis')) $('finestra').classList.remove('vis');
-  USCITA_STATO.origine = pos.clone();
-  $('pTesto').textContent = 'Torna al sito · a presto!'; $('passaggio').classList.add('vis');
-  const vai = () => { location.href = USCITA_URL; };
-  if (!p || dalTreno) { setTimeout(vai, 1300); return; }
-  const x0 = pos.x, z0 = pos.z, dx = p.x - x0, dz = p.z - z0, L = Math.hypot(dx, dz) || 1, xa = p.x + dx / L * 1.2, za = p.z + dz / L * 1.2;   // si cammina sotto la tettoia
-  yawT = yaw = Math.atan2(-dx, -dz); pitchT = 0;
-  const t0 = performance.now();
-  (function passo() {
-    const u = Math.min(1, (performance.now() - t0) / 1500), e = u * u * (3 - 2 * u);
-    pos.x = x0 + (xa - x0) * e; pos.z = z0 + (za - z0) * e; sporco = true;
-    if (u < 1) requestAnimationFrame(passo); else setTimeout(vai, 600);
-  })();
+// v16 · MUSEO ALFA ROMEO: la facciata vera la fa la chat dei musei (musei/alfaromeo-esterno-v1, .glb cifrato con la chiave
+// dell'archivio). Se il telefono ha la chiave (la ricorda l'archivio o arriva dal QR) la piazza la decifra e la mostra;
+// altrimenti resta una facciata semplice disegnata qui, crema e rosso, con la scritta.
+const ALFA_DIR = '../../musei/alfaromeo-esterno-v1/';
+function hashArchivio() {
+  const m = location.hash.match(/staticrypt_pwd=([0-9a-f]{64})/); if (m) return m[1];
+  try { return localStorage.getItem('staticrypt_passphrase'); } catch (e) { return null; }
 }
-$('btnEsci').onclick = () => esciAlSito(null);
+async function decifraMusei(buf, h) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('tuttof1-musei:' + h));
+  const k = await crypto.subtle.importKey('raw', d, 'AES-GCM', false, ['decrypt']);
+  return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(buf, 0, 12) }, k, new Uint8Array(buf, 12));
+}
+MUSEI.alfaromeo = function (g, l) {
+  l.ostacolo = { cz: -9.7, hw: 15.2, hd: 10.3 };
+  ostBox(g, -10, 0.75, 4.6, 0.4); ostBox(g, 10, 0.75, 4.6, 0.4); ostBox(g, -3.55, 1.42, 0.45, 0.42); ostBox(g, 3.55, 1.42, 0.45, 0.42);
+  // facciata semplice (resta se la chiave manca), fuori dal gruppo statico così si può togliere
+  const fb = new THREE.Group(); fb.position.copy(g.position); fb.rotation.copy(g.rotation); fb.scale.copy(g.scale); scene.add(fb);
+  const crema = M({ map: ripeti(T.calcare, 1, 1), color: 0xf1e6cf, roughness: 0.8 }); crema.userData.tile = 3;
+  const rosso = M({ color: 0xa3141c, roughness: 0.5 });
+  box(30, 7.75, 20, crema, fb, 0, 3.875, -10); box(10, 9.8, 1.2, crema, fb, 0, 4.9, 0);
+  box(30.2, 0.7, 0.3, rosso, fb, 0, 6.6, 0.05); box(6, 5.2, 0.6, rosso, fb, 0, 2.6, 0.9);
+  vetrata(fb, 3.6, 4.0, 0, 0.2, 1.22, 1.8, MAT.vetro, MAT.telaio);
+  for (const s of [-1, 1]) vetrata(fb, 8.4, 4.4, s * 10, 0.8, 0.02, 2.1, MAT.vetroScuro, MAT.telaio);
+  insegna(fb, 'MUSEO ALFA ROMEO', 9.2, 1.1, 0, 7.9, 0.64, { colore: '#8e1219', font: '700 #px "Barlow Condensed"', spaz: 6, spenta: true });
+  const h = hashArchivio(); if (!h) return;
+  (async () => {
+    try {
+      const r = await fetch(ALFA_DIR + 'facciata.cif'); if (!r.ok) return;
+      const dati = await decifraMusei(await r.arrayBuffer(), h);
+      const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+      const gl = await new Promise((ok, ko) => loader.parse(dati, '', ok, ko));
+      const fac = new THREE.Group(); fac.position.copy(fb.position); fac.rotation.copy(fb.rotation); fac.scale.copy(fb.scale);
+      gl.scene.traverse(o => {
+        if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true;
+        const m = o.material, n = (m && m.name) || '';
+        if (n === 'facciata') { m.userData.eiGiorno = 0.3; m.userData.eiNotte = 2.0; LETTERE_MAT.push(m); }
+        else if (n === 'luce' || n === 'insegna') { m.userData.eiGiorno = n === 'luce' ? 0.2 : 0.4; m.userData.eiNotte = n === 'luce' ? 3.0 : 1.6; LETTERE_MAT.push(m); }
+      });
+      fac.add(gl.scene); scene.add(fac); scene.remove(fb); sporco = true;
+    } catch (e) { console.warn('facciata Alfa Romeo: resta quella semplice', e); }
+  })();
+};
