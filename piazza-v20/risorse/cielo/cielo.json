@@ -1,0 +1,20 @@
+{
+ "dreifaltigkeitsberg": {
+  "sole_u": 0.599853515625,
+  "sole_v": 0.26318359375,
+  "esposizione": 1.8595640272411853,
+  "nebbia": "#5b6050"
+ },
+ "hilly_terrain_01": {
+  "sole_u": 0.599609375,
+  "sole_v": 0.4365234375,
+  "esposizione": 1.0370175749459154,
+  "nebbia": "#adada1"
+ },
+ "alps_field": {
+  "sole_u": 0.600341796875,
+  "sole_v": 0.26611328125,
+  "esposizione": 1.7444898155353985,
+  "nebbia": "#8a96a0"
+ }
+}
